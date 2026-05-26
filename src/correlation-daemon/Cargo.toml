@@ -1,0 +1,26 @@
+# correlation-daemon/Cargo.toml
+[package]
+name = "correlation-daemon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# eBPF Framework
+aya = "0.12"
+aya-log = "0.2"
+
+# Asynchronous Runtime (Crucial for Ring Buffers)
+tokio = { version = "1.36", features = ["macros", "rt-multi-thread", "signal"] }
+
+# High-Speed Pattern Matching (The rule engine)
+vectorscan = "0.3.0" # Rust bindings for Hyperscan
+
+# Serialization & Normalization (IDMEF/JSON structures)
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error Handling & Logging
+anyhow = "1.0"
+log = "0.4"
+env_logger = "0.11"
+libc = "0.2"

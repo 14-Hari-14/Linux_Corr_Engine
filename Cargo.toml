@@ -1,0 +1,8 @@
+# [Root] Cargo.toml
+[workspace]
+members = [
+    "correlation-daemon", # Your user-space Rust engine
+    "correlation-ebpf",   # Your kernel-space C/Rust probes
+    "xtask",              # Build script runner
+]
+resolver = "2"
